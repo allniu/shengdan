@@ -1,5 +1,6 @@
 import './style.css';
 import './brand-mark.css';
+import './analytics.js';
 import { Experience } from './scene/Experience.js';
 import { HandController } from './interaction/HandController.js';
 import { Controls } from './ui/Controls.js';
