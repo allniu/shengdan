@@ -1,4 +1,5 @@
 import './style.css';
+import './brand-mark.css';
 import { Experience } from './scene/Experience.js';
 import { HandController } from './interaction/HandController.js';
 import { Controls } from './ui/Controls.js';
@@ -29,7 +30,7 @@ function showFatalError(msg) {
   fallback.replaceChildren();
   if (sharedTree) {
     const blessing = document.createElement('p');
-    blessing.textContent = [sharedTree.blessing?.to, ...(sharedTree.blessing?.lines || [])].filter(Boolean).join('\n');
+    blessing.textContent = [sharedTree.blessing?.to, ...(sharedTree.blessing?.lines || [])].filter(Boolean).join('\\n');
     const grid = document.createElement('div');
     grid.className = 'photo-grid';
     for (const photo of sharedTree.photos) {
