@@ -26,6 +26,14 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Restore MediaPipe runtime assets
+        run: |
+          mkdir -p public/mediapipe/wasm
+          curl -fL https://raw.githubusercontent.com/zwxll/galaxy-christmas-tree/main/public/mediapipe/hand_landmarker.task -o public/mediapipe/hand_landmarker.task
+          curl -fL https://raw.githubusercontent.com/zwxll/galaxy-christmas-tree/main/public/mediapipe/wasm/vision_wasm_internal.wasm -o public/mediapipe/wasm/vision_wasm_internal.wasm
+          curl -fL https://raw.githubusercontent.com/zwxll/galaxy-christmas-tree/main/public/mediapipe/wasm/vision_wasm_module_internal.wasm -o public/mediapipe/wasm/vision_wasm_module_internal.wasm
+          curl -fL https://raw.githubusercontent.com/zwxll/galaxy-christmas-tree/main/public/mediapipe/wasm/vision_wasm_nosimd_internal.wasm -o public/mediapipe/wasm/vision_wasm_nosimd_internal.wasm
+
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
