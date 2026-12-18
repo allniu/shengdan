@@ -592,12 +592,37 @@ export class Experience {
     );
     this._santaRaycaster = this._santaRaycaster || new THREE.Raycaster();
     this._santaRaycaster.setFromCamera(this._santaPointerNdc,this.santaCamera);
-    const hits=this._santaRaycaster.intersectObject(this.santaFlight,true);
+    // 礼盒优先采用屏幕空间命中检测：礼盒模型在飞行中持续旋转，
+    // 仅依赖真实网格射线容易点不中；同时避免被圣诞老人/驯鹿的网格抢先拦截。
+    const gifts=this.santaFlight.userData.gifts || [];
     let target=null;
-    for(const hit of hits){
-      let node=hit.object;
-      while(node && node!==this.santaFlight && !node.userData.interactionType) node=node.parent;
-      if(node && node.userData.interactionType){target=node;break;}
+    let nearestGiftDistance=Infinity;
+    const pointerX=clientX-rect.left;
+    const pointerY=clientY-rect.top;
+    const hitRadius=this.mobile ? 88 : 72;
+    const giftWorldPosition=new THREE.Vector3();
+    for(const gift of gifts){
+      if(!gift || gift.userData.opened) continue;
+      gift.getWorldPosition(giftWorldPosition);
+      const projected=giftWorldPosition.clone().project(this.santaCamera);
+      if(projected.z < -1 || projected.z > 1) continue;
+      const screenX=(projected.x*.5+.5)*rect.width;
+      const screenY=(-projected.y*.5+.5)*rect.height;
+      const distance=Math.hypot(pointerX-screenX,pointerY-screenY);
+      if(distance <= hitRadius && distance < nearestGiftDistance){
+        nearestGiftDistance=distance;
+        target=gift;
+      }
+    }
+
+    // 礼盒未命中时，再按原有射线检测圣诞老人和驯鹿。
+    if(!target){
+      const hits=this._santaRaycaster.intersectObject(this.santaFlight,true);
+      for(const hit of hits){
+        let node=hit.object;
+        while(node && node!==this.santaFlight && !node.userData.interactionType) node=node.parent;
+        if(node && node.userData.interactionType){target=node;break;}
+      }
     }
     if(!target) return false;
     const kind=target.userData.interactionType;
