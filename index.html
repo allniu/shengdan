@@ -18,15 +18,16 @@
   </noscript>
 </head>
 <body class="intro-pending">
-  <div id="welcome-popup" class="welcome-popup hidden" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-hidden="true">
-    <div class="welcome-card">
-      <div class="welcome-sparkle" aria-hidden="true">✦　❄　✦</div>
-      <div class="welcome-eyebrow">MERRY CHRISTMAS</div>
-      <h2 id="welcome-title">理想私董会</h2>
-      <div class="welcome-divider"><span>✧</span></div>
-      <p>祝大家节日快乐</p>
-      <div class="welcome-foot">愿美好与惊喜，如约而至</div>
-      <button type="button" data-welcome-close aria-label="关闭节日祝福">进入星河圣诞奇境</button>
+
+  <div id="gift-blessing" class="gift-blessing hidden" role="dialog" aria-modal="true" aria-labelledby="gift-blessing-title" aria-hidden="true">
+    <div class="gift-blessing-card">
+      <div class="gift-blessing-sparkles" aria-hidden="true">✦　✧　❄　✧　✦</div>
+      <div class="gift-blessing-kicker">A LITTLE GIFT FOR YOU</div>
+      <h2 id="gift-blessing-title">来自圣诞夜的温柔祝福</h2>
+      <div class="gift-blessing-divider"><span>✧</span></div>
+      <p id="gift-blessing-message">愿你被这个世界温柔以待。</p>
+      <div class="gift-blessing-foot">愿每一份美好，都如期而至</div>
+      <button id="btn-gift-blessing-close" type="button">收下这份祝福</button>
     </div>
   </div>
 
@@ -37,7 +38,7 @@
     class="greeting"
     title="点击这里，输入你想显示的称呼；完成后点空白处保存"
     aria-label="圣诞祝福标题，点击或触摸可自定义编辑"
-  >星河圣诞奇境</h1>
+  >尊贵的你</h1>
 
   <div class="toolbar" role="toolbar" aria-label="圣诞树控制栏">
     <button id="btn-rotate" class="tool-btn icon-btn" title="暂停/继续旋转" aria-label="暂停自动旋转">❚❚</button>
