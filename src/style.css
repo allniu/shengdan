@@ -1498,82 +1498,101 @@ body.gesture-active .sound-toggle {
 }
 
 
-/* 首次访问节日欢迎卡片 */
-.welcome-popup {
+
+/* 圣诞老人抛出的礼盒：点击后开盖、发光并展示祝福 */
+.gift-blessing {
   position: fixed;
   inset: 0;
-  z-index: 20;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 22px;
-  background: radial-gradient(ellipse at center, rgba(27, 18, 32, .64), rgba(4, 3, 10, .86));
-  backdrop-filter: blur(9px);
-  -webkit-backdrop-filter: blur(9px);
-  opacity: 1;
-  transition: opacity .65s ease, visibility .65s ease;
+  background: radial-gradient(ellipse at center, rgba(35, 23, 39, .72), rgba(4, 3, 12, .9));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: gift-backdrop-in .35s ease both;
 }
-.welcome-popup.hidden { display: none !important; }
-.welcome-popup.is-leaving { opacity: 0; }
-.welcome-card {
+.gift-blessing.hidden { display: none !important; }
+.gift-blessing-card {
   position: relative;
-  width: min(470px, 90vw);
-  padding: 38px 30px 28px;
-  text-align: center;
+  width: min(500px, 92vw);
+  padding: 38px 30px 30px;
   overflow: hidden;
-  border: 1px solid rgba(255, 220, 157, .56);
-  border-radius: 22px;
-  background: linear-gradient(145deg, rgba(37, 22, 36, .96), rgba(12, 15, 30, .97));
-  box-shadow: 0 22px 90px rgba(0,0,0,.58), inset 0 0 36px rgba(255,205,133,.07), 0 0 34px rgba(255,205,133,.13);
-  animation: welcome-card-in .9s cubic-bezier(.2,.8,.2,1) both;
+  text-align: center;
+  border: 1px solid rgba(255, 224, 166, .62);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(40, 24, 39, .98), rgba(11, 17, 34, .98));
+  box-shadow: 0 24px 90px rgba(0,0,0,.62), inset 0 0 42px rgba(255,211,145,.08), 0 0 42px rgba(255,206,130,.16);
+  animation: gift-card-in .62s cubic-bezier(.18,.82,.24,1.12) both;
 }
-.welcome-card::before {
+.gift-blessing-card::before {
   content: "";
   position: absolute;
   inset: 8px;
-  border: 1px solid rgba(255, 224, 177, .17);
-  border-radius: 15px;
+  border: 1px solid rgba(255, 226, 183, .18);
+  border-radius: 17px;
   pointer-events: none;
 }
-.welcome-sparkle { color: #ffe1a5; font-size: 17px; letter-spacing: .35em; text-shadow: 0 0 14px #ffd58c; }
-.welcome-eyebrow { margin-top: 13px; color: rgba(255,225,180,.72); font: 10px/1.4 Georgia,serif; letter-spacing: .34em; }
-.welcome-card h2 {
-  margin: 19px 0 8px;
-  color: #ffe4ad;
-  font-family: "Long Cang","STKaiti","KaiTi",serif;
-  font-size: clamp(36px, 7vw, 52px);
+.gift-blessing-sparkles {
+  color: #ffe2a8;
+  font-size: 18px;
+  letter-spacing: .24em;
+  text-shadow: 0 0 16px #ffd58c;
+}
+.gift-blessing-kicker {
+  margin-top: 15px;
+  color: rgba(255, 225, 180, .72);
+  font: 10px/1.5 Georgia, serif;
+  letter-spacing: .34em;
+}
+.gift-blessing-card h2 {
+  margin: 20px 0 14px;
+  color: #ffe6b5;
+  font-family: "Long Cang", "STKaiti", "KaiTi", serif;
+  font-size: clamp(30px, 6vw, 43px);
   font-weight: 500;
-  letter-spacing: .16em;
-  text-shadow: 0 0 12px rgba(255,210,135,.48), 0 0 28px rgba(255,177,103,.28);
+  letter-spacing: .1em;
+  text-shadow: 0 0 14px rgba(255,211,135,.5), 0 0 30px rgba(255,177,103,.24);
 }
-.welcome-divider { display: flex; align-items: center; justify-content: center; gap: 12px; color: #f4cb87; }
-.welcome-divider::before,.welcome-divider::after { content: ""; width: 72px; height: 1px; background: linear-gradient(90deg,transparent,rgba(244,203,135,.7)); }
-.welcome-divider::after { transform: rotate(180deg); }
-.welcome-card p { margin: 17px 0 8px; color: #fff6e8; font-family: "Long Cang","STKaiti","KaiTi",serif; font-size: clamp(26px,5vw,34px); letter-spacing: .12em; }
-.welcome-foot { margin-top: 10px; color: rgba(255,239,216,.58); font-size: 12px; letter-spacing: .12em; }
-.welcome-card button {
-  margin-top: 25px;
-  padding: 10px 24px;
-  border: 1px solid rgba(255,220,157,.52);
-  border-radius: 999px;
-  background: rgba(255,220,157,.09);
-  color: #ffe8c0;
-  font: inherit;
-  font-size: 12px;
-  letter-spacing: .12em;
-  cursor: pointer;
-  transition: background .2s ease, transform .2s ease;
+.gift-blessing-divider { display:flex; align-items:center; justify-content:center; gap:12px; color:#f4cb87; }
+.gift-blessing-divider::before,.gift-blessing-divider::after {
+  content:""; width:70px; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(244,203,135,.72));
 }
-.welcome-card button:hover { background: rgba(255,220,157,.18); }
-.welcome-card button:active { transform: scale(.97); }
-@keyframes welcome-card-in {
-  from { opacity: 0; transform: translateY(18px) scale(.94); filter: blur(5px); }
-  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+.gift-blessing-divider::after { transform:rotate(180deg); }
+.gift-blessing-card p {
+  min-height: 5.2em;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin: 22px 2px 12px;
+  color:#fff6e8;
+  font-family:"Long Cang","STKaiti","KaiTi",serif;
+  font-size:clamp(23px,4.8vw,31px);
+  line-height:1.85;
+  letter-spacing:.07em;
+  text-shadow:0 2px 12px rgba(0,0,0,.45);
 }
-@media (max-width: 820px) {
-  .welcome-card { padding: 32px 20px 24px; }
+.gift-blessing-foot { margin-top: 12px; color:rgba(255,239,216,.62); font-size:12px; letter-spacing:.16em; }
+.gift-blessing-card button {
+  margin-top:26px; padding:11px 28px;
+  border:1px solid rgba(255,220,157,.56); border-radius:999px;
+  background:rgba(255,220,157,.1); color:#ffe8c0;
+  font:inherit; font-size:13px; letter-spacing:.14em; cursor:pointer;
+  transition:background .2s ease, transform .2s ease, box-shadow .2s ease;
 }
-@media (prefers-reduced-motion: reduce) {
-  .welcome-card { animation: none; }
-  .welcome-popup { transition: none; }
+.gift-blessing-card button:hover { background:rgba(255,220,157,.2); box-shadow:0 0 22px rgba(255,210,140,.14); }
+.gift-blessing-card button:active { transform:scale(.97); }
+@keyframes gift-backdrop-in { from {opacity:0} to {opacity:1} }
+@keyframes gift-card-in {
+  from { opacity:0; transform:translateY(22px) scale(.92); filter:blur(6px); }
+  to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+}
+@media(max-width:820px) {
+  .gift-blessing-card { padding:32px 20px 25px; }
+  .gift-blessing-card p { min-height:6.5em; font-size:clamp(22px,5.8vw,29px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .gift-blessing,.gift-blessing-card { animation:none; }
 }
