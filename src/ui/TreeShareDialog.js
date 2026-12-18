@@ -142,7 +142,9 @@ export class TreeShareDialog {
     this.dialog.addEventListener('cancel', (event) => {
       if (this.closeButton.disabled) event.preventDefault();
     });
-    document.getElementById('btn-tree-share').addEventListener('click', () => this.selectPhotos());
+    document.getElementById('btn-share-corner').addEventListener('click', () => this.quickShare());
+    const legacyShareButton = document.getElementById('btn-tree-share');
+    legacyShareButton?.addEventListener('click', () => this.selectPhotos());
     document.getElementById('btn-tree-share-manage').addEventListener('click', () => {
       this.open('管理分享');
       this.manage();
@@ -154,6 +156,25 @@ export class TreeShareDialog {
     this.content.replaceChildren();
     this.status.textContent = '';
     if (!this.dialog.open) this.dialog.showModal();
+  }
+
+
+  async quickShare() {
+    this.open('分享圣诞树');
+    this.status.textContent = '正在生成专属分享链接…';
+    const tree = this.getTree();
+    try {
+      const id = await createTreeShare({ ...tree, photos: [] });
+      await this.showLink(id, {
+        greeting: tree.greeting,
+        blessing: tree.blessing,
+        themeId: tree.themeId,
+        photoCount: 0,
+        treeCanvas: tree.captureTree?.(),
+      });
+    } catch (error) {
+      this.status.textContent = error.message || '分享链接生成失败，请稍后重试。';
+    }
   }
 
   selectPhotos() {
