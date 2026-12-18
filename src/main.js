@@ -14,6 +14,25 @@ const errorOverlay = document.getElementById('webgl-error');
 const errorTitle = document.getElementById('webgl-error-title');
 const errorText = document.getElementById('webgl-error-text');
 const sharedId = new URL(location.href).searchParams.get('s');
+const giftBlessing = document.getElementById('gift-blessing');
+const giftBlessingMessage = document.getElementById('gift-blessing-message');
+function showGiftBlessing(message) {
+  if (!giftBlessing || !giftBlessingMessage) return;
+  giftBlessingMessage.textContent = message;
+  giftBlessing.classList.remove('hidden');
+  giftBlessing.setAttribute('aria-hidden', 'false');
+}
+function closeGiftBlessing() {
+  giftBlessing?.classList.add('hidden');
+  giftBlessing?.setAttribute('aria-hidden', 'true');
+}
+document.getElementById('btn-gift-blessing-close')?.addEventListener('click', closeGiftBlessing);
+giftBlessing?.addEventListener('click', (event) => {
+  if (event.target === giftBlessing) closeGiftBlessing();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeGiftBlessing();
+});
 let sharedTree;
 
 function showFatalError(msg) {
@@ -84,6 +103,7 @@ async function start() {
 
   const experience = new Experience(canvas, {
     onStatus: (info) => controls?.updateStatus(info),
+    onSantaMessage: (message) => showGiftBlessing(message),
     onError: (msg) => showFatalError(msg),
     onSpark: () => sound.playSpark((experience._ndc?.x || 0) * 0.65),
     onFireworkSound: (type, detail) => sound.playFireworkEvent(type, detail),
