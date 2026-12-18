@@ -544,7 +544,7 @@ export class Experience {
     gift.position.set(tossFromLeft?-1.02:-.42,1.20,.42);
     this.santaThrowUntil=this.elapsed+.85;
     gift.scale.setScalar(.01);
-    gift.userData = { age:0, life:7.5, velocity:new THREE.Vector3((tossFromLeft?-1:1)*(.85+Math.random()*.65),2.25+Math.random()*.45,.18), spin:(Math.random()-.5)*2, interactionType:'gift', lidPivot, innerGlow, opened:false, openProgress:0 };
+    gift.userData = { age:0, life:10, velocity:new THREE.Vector3((tossFromLeft?-1:1)*(.42+Math.random()*.28),1.35+Math.random()*.25,.08), spin:(Math.random()-.5)*.9, interactionType:'gift', lidPivot, innerGlow, opened:false, openProgress:0 };
     flight.add(gift);
     flight.userData.gifts.push(gift);
   }
@@ -559,11 +559,11 @@ export class Experience {
     for (let i=data.gifts.length-1;i>=0;i--) {
       const gift=data.gifts[i], u=gift.userData;
       u.age+=dt;
-      const p=Math.min(1,u.age/.42);
-      gift.scale.setScalar(.72*Math.sin(p*Math.PI/2));
+      const p=Math.min(1,u.age/.55);
+      gift.scale.setScalar(1.18*Math.sin(p*Math.PI/2));
       gift.position.x+=u.velocity.x*dt;
       gift.position.y+=u.velocity.y*dt;
-      u.velocity.y-=1.25*dt;
+      u.velocity.y-=.62*dt;
       gift.rotation.x+=dt*u.spin;
       gift.rotation.y+=dt*(1.2+Math.abs(u.spin));
       if (u.opened) {
