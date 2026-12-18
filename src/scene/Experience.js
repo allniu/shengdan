@@ -603,10 +603,8 @@ export class Experience {
     const kind=target.userData.interactionType;
     if(kind==='santa'){
       this.santaWaveUntil=this.elapsed+2.4;
-      if(this.onSantaMessage)this.onSantaMessage('🎅 圣诞老人向你挥手啦！');
     } else if(kind==='deer'){
       target.userData.hopUntil=this.elapsed+1.1;
-      if(this.onSantaMessage)this.onSantaMessage('🦌 驯鹿开心地跳了起来！');
     } else if(kind==='gift'){
       if (!target.userData.opened) {
         target.userData.opened=true;
