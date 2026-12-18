@@ -81,6 +81,7 @@ export class Experience {
   constructor(canvas, options = {}) {
     this.canvas = canvas;
     this.onStatus = options.onStatus || (() => {});
+    this.onSantaMessage = options.onSantaMessage || (() => {});
     this.onError = options.onError || (() => {});
     this.onSpark = options.onSpark || (() => {});
     this.onCanvasTap = options.onCanvasTap || (() => {});
@@ -512,22 +513,38 @@ export class Experience {
     const colors = [0xc72f42, 0x2d8d68, 0x315fba, 0xd6a84d];
     const color = colors[Math.floor(Math.random() * colors.length)];
     const box = new THREE.Mesh(
-      new THREE.BoxGeometry(.48,.42,.42),
+      new THREE.BoxGeometry(.48,.34,.42),
       new THREE.MeshStandardMaterial({color, roughness:.38, metalness:.12})
     );
+    box.position.y=-.04;
     gift.add(box);
     const ribbonMat = new THREE.MeshStandardMaterial({color:0xffe4a0,metalness:.58,roughness:.28});
-    const bandA = new THREE.Mesh(new THREE.BoxGeometry(.10,.44,.435),ribbonMat);
+    const bandA = new THREE.Mesh(new THREE.BoxGeometry(.10,.38,.435),ribbonMat);
     const bandB = new THREE.Mesh(new THREE.BoxGeometry(.49,.10,.435),ribbonMat);
     gift.add(bandA,bandB);
+    const lidPivot = new THREE.Group();
+    lidPivot.position.set(0,.14,-.20);
+    const lid = new THREE.Mesh(new THREE.BoxGeometry(.50,.08,.44),new THREE.MeshStandardMaterial({color,roughness:.34,metalness:.16}));
+    lid.position.set(0,.04,.20);
+    lidPivot.add(lid);
+    const lidRibbon = new THREE.Mesh(new THREE.BoxGeometry(.10,.085,.445),ribbonMat);
+    lidRibbon.position.set(0,.04,.20);
+    lidPivot.add(lidRibbon);
     const bowA = new THREE.Mesh(new THREE.TorusGeometry(.11,.035,7,14,Math.PI*1.7),ribbonMat);
-    bowA.position.y=.25; bowA.rotation.z=.45; gift.add(bowA);
-    const bowB = bowA.clone(); bowB.rotation.z=-.45; gift.add(bowB);
+    bowA.position.set(0,.105,.20); bowA.rotation.z=.45; lidPivot.add(bowA);
+    const bowB = bowA.clone(); bowB.rotation.z=-.45; lidPivot.add(bowB);
+    gift.add(lidPivot);
+    const innerGlow = new THREE.Mesh(
+      new THREE.SphereGeometry(.16,16,12),
+      new THREE.MeshBasicMaterial({color:0xffe7a2,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false})
+    );
+    innerGlow.position.set(0,.13,0);
+    gift.add(innerGlow);
     const tossFromLeft=Math.random()<.5;
     gift.position.set(tossFromLeft?-1.02:-.42,1.20,.42);
     this.santaThrowUntil=this.elapsed+.85;
     gift.scale.setScalar(.01);
-    gift.userData = { age:0, life:7.5, velocity:new THREE.Vector3((tossFromLeft?-1:1)*(.85+Math.random()*.65),2.25+Math.random()*.45,.18), spin:(Math.random()-.5)*2, interactionType:'gift' };
+    gift.userData = { age:0, life:7.5, velocity:new THREE.Vector3((tossFromLeft?-1:1)*(.85+Math.random()*.65),2.25+Math.random()*.45,.18), spin:(Math.random()-.5)*2, interactionType:'gift', lidPivot, innerGlow, opened:false, openProgress:0 };
     flight.add(gift);
     flight.userData.gifts.push(gift);
   }
@@ -549,6 +566,14 @@ export class Experience {
       u.velocity.y-=1.25*dt;
       gift.rotation.x+=dt*u.spin;
       gift.rotation.y+=dt*(1.2+Math.abs(u.spin));
+      if (u.opened) {
+        u.openProgress=Math.min(1,u.openProgress+dt*2.8);
+        const ease=1-Math.pow(1-u.openProgress,3);
+        u.lidPivot.rotation.x=-1.48*ease;
+        u.innerGlow.material.opacity=.82*ease;
+        u.innerGlow.scale.setScalar(.35+ease*1.7);
+        u.innerGlow.position.y=.13+ease*.12;
+      }
       if (u.age>u.life || gift.position.y < -2.5) {
         this.santaFlight.remove(gift);
         gift.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});
@@ -583,11 +608,24 @@ export class Experience {
       target.userData.hopUntil=this.elapsed+1.1;
       if(this.onSantaMessage)this.onSantaMessage('🦌 驯鹿开心地跳了起来！');
     } else if(kind==='gift'){
-      target.userData.velocity.y=2.8;
-      target.userData.velocity.x=-1.2;
-      target.userData.spin+=4;
-      target.userData.life=Math.min(target.userData.life, target.userData.age+2.2);
-      if(this.onSantaMessage)this.onSantaMessage('🎁 礼物正在向你飞来！');
+      if (!target.userData.opened) {
+        target.userData.opened=true;
+        target.userData.velocity.set(0,0,0);
+        target.userData.spin=0;
+        target.userData.life=Math.max(target.userData.life,target.userData.age+4.2);
+        const wishes=[
+          '愿你在忙碌的日子里，也总有停下来拥抱自己的勇气。你值得所有温柔，也值得所有美好。',
+          '愿生活把惊喜藏进每一个平凡日子：有人惦记，有事可盼，心中有光，脚下有路。',
+          '愿你努力时有收获，疲惫时有依靠，迷茫时有方向。往后的日子，愿你自在、从容、闪闪发光。',
+          '愿你不必取悦全世界，只要忠于自己的热爱。三餐有味，四季有景，身边有爱，心里有梦。',
+          '这一份小小的礼物，送给一直认真生活的你。愿你的善良有回响，期待有着落，幸福不缺席。',
+          '愿新一岁的每一天，都比昨天多一点轻松、多一点欢喜。你走过的路、付出的努力，都值得被温柔以待。',
+          '愿你眼里有星辰，心中有暖阳。即使偶尔遇到风雪，也始终相信下一站会有好风景。',
+          '愿所有美好都不期而遇，所有努力都有意义。记得照顾好自己，因为你本身就是很珍贵的存在。'
+        ];
+        const wish=wishes[Math.floor(Math.random()*wishes.length)];
+        if(this.onSantaMessage)this.onSantaMessage(wish);
+      }
     }
     return true;
   }
