@@ -1647,3 +1647,24 @@ body.shared-mode .share-corner-btn { display: none; }
     font-size: 14px;
   }
 }
+
+
+/* 分享按钮与 YANGFEI 署名分层，避免右下角重叠 */
+.share-corner-btn {
+  right: calc(16px + var(--view-safe-right));
+  bottom: calc(58px + var(--view-safe-bottom));
+}
+.brand-mark {
+  right: calc(18px + var(--view-safe-right));
+  bottom: calc(14px + var(--view-safe-bottom));
+}
+@media (max-width: 600px) {
+  .share-corner-btn {
+    right: calc(12px + var(--view-safe-right));
+    bottom: calc(58px + var(--view-safe-bottom));
+  }
+  .brand-mark {
+    right: calc(14px + var(--view-safe-right));
+    bottom: calc(12px + var(--view-safe-bottom));
+  }
+}
