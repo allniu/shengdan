@@ -151,6 +151,40 @@ export async function renderTreeSharePoster({
     ctx.restore();
   }
 
+  // 分享卡片默认展示用户编辑的祝福正文，不只显示收件人抬头。
+  const blessingLines = (blessing?.lines || [])
+    .map((line) => String(line || '').trim())
+    .filter(Boolean)
+    .slice(0, 4);
+  if (blessingLines.length) {
+    const panelTop = cardY + cardH - 190;
+    const panelBottom = cardY + cardH;
+    const panelGradient = ctx.createLinearGradient(0, panelTop - 35, 0, panelBottom);
+    panelGradient.addColorStop(0, 'rgba(5, 3, 10, 0)');
+    panelGradient.addColorStop(0.28, 'rgba(5, 3, 10, 0.72)');
+    panelGradient.addColorStop(1, 'rgba(5, 3, 10, 0.9)');
+    ctx.fillStyle = panelGradient;
+    ctx.fillRect(cardX, panelTop - 35, cardW, 225);
+
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(255, 239, 211, 0.98)';
+    ctx.shadowColor = accent;
+    ctx.shadowBlur = 10;
+    ctx.font = '500 31px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif';
+    const lineHeight = 39;
+    const firstY = panelTop + (blessingLines.length === 1 ? 78 : 48);
+    blessingLines.forEach((line, index) => {
+      ctx.fillText(line, W / 2, firstY + index * lineHeight, cardW - 120);
+    });
+    if ((blessing?.lines || []).filter((line) => String(line || '').trim()).length > 4) {
+      ctx.font = '24px system-ui, "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText('……', W / 2, firstY + blessingLines.length * lineHeight, cardW - 120);
+    }
+    ctx.restore();
+  }
+
   // 3. 底部二维码区（参考图 2 左二维码 + 右说明）
   const qrCanvas = document.createElement('canvas');
   await QRCode.toCanvas(qrCanvas, shareUrl, {
