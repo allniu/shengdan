@@ -1596,3 +1596,54 @@ body.gesture-active .sound-toggle {
 @media(prefers-reduced-motion:reduce) {
   .gift-blessing,.gift-blessing-card { animation:none; }
 }
+
+
+/* 首页右下角快捷分享入口 */
+.share-corner-btn {
+  position: fixed;
+  z-index: 12;
+  right: calc(20px + var(--view-safe-right));
+  bottom: calc(20px + var(--view-safe-bottom));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 225, 158, 0.9);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffe8a8 0%, #d99a3c 48%, #a96825 100%);
+  color: #321b08;
+  box-shadow: 0 5px 24px rgba(239, 171, 69, 0.42), 0 0 0 4px rgba(255, 221, 150, 0.12);
+  font: 800 15px/1 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: share-corner-glow 2.4s ease-in-out infinite;
+}
+.share-corner-btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
+.share-corner-btn:active { transform: scale(0.97); }
+.share-corner-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: rgba(75, 42, 12, 0.13);
+  font-size: 21px;
+  line-height: 1;
+}
+@keyframes share-corner-glow {
+  0%, 100% { box-shadow: 0 5px 20px rgba(239, 171, 69, 0.32), 0 0 0 3px rgba(255, 221, 150, 0.10); }
+  50% { box-shadow: 0 6px 28px rgba(255, 196, 91, 0.62), 0 0 0 6px rgba(255, 221, 150, 0.18); }
+}
+body.shared-mode .share-corner-btn { display: none; }
+@media (max-width: 600px) {
+  .share-corner-btn {
+    right: calc(14px + var(--view-safe-right));
+    bottom: calc(16px + var(--view-safe-bottom));
+    min-height: 46px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+}
